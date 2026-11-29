@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Wegwijspiet zoekt de pakjes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: een nachtelijke hemel, één kaart per raadsel, onderaan de geheime zin die zich vult. Bewust één (donker) thema: het speelt 's avonds. */
+:root {
+  --night: #17214a;
+  --night-2: #243170;
+  --gold: #f4c24f;
+  --red: #cf3a3f;
+  --paper: #fff6e3;
+  --ink: #3b2614;
+  --muted: #b9c2ea;
+  --ok: #3fae6a;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 9%, #fff9 50%, transparent 51%),
+    radial-gradient(2px 2px at 64% 26%, #fff7 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 30% 34%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 40%, #fff6 50%, transparent 51%),
+    linear-gradient(var(--night), var(--night-2));
+  background-attachment: fixed;
+  color: #fff;
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.45;
+}
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 16px 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+header { display: flex; align-items: center; gap: 12px; }
+.moon {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 35%, #fff3c4, var(--gold));
+  box-shadow: 0 0 24px #f4c24f66;
+  border: 0; cursor: pointer; padding: 0;
+}
+header h1 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.1; margin: 0; text-wrap: balance; }
+header .step { color: var(--muted); font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+
+.card {
+  background: var(--paper); color: var(--ink);
+  border-radius: 18px; padding: 20px;
+  box-shadow: 0 10px 30px #0006;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.card .from { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+.card p { margin: 0; }
+.story { font-size: 1.1rem; }
+
+.rebus {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+  background: #fff; border: 3px dashed #e3cfa4; border-radius: 14px; padding: 18px 10px;
+}
+.rebus .pic { font-size: 3.2rem; line-height: 1; }
+.rebus .txt { font-family: var(--display); font-weight: 800; font-size: 2.2rem; color: var(--red); letter-spacing: .04em; }
+.sint-video { position: relative; margin: 6px 0 10px; border-radius: 16px; overflow: hidden; background: #2a1a12; aspect-ratio: 3 / 4; max-height: 52vh; margin-left: auto; margin-right: auto; cursor: pointer; border: 3px solid var(--gold); }
+.sint-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sint-play { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.4rem; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.6); background: rgba(0,0,0,.18); pointer-events: none; }
+.sint-play[hidden] { display: none; }
+.sint { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 12px; padding: 12px 16px; border: 3px solid var(--red); border-radius: 14px; background: #fff4f4; color: var(--red); font-family: var(--display); font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+.sint.playing { background: var(--red); color: #fff; }
+.sint.playing .sint-ico { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .sint.playing .sint-ico { animation: none; } }
+.rebus .mod { font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: #7a5c2e; background: #fdeccc; border: 2px solid #e3cfa4; border-radius: 10px; padding: 2px 8px; margin-left: -4px; white-space: nowrap; }
+.rebus .plus { font-family: var(--display); font-weight: 800; font-size: 2rem; color: #b49a6b; }
+.riddle { font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.35; background: #fff; border: 3px dashed #e3cfa4; border-radius: 14px; padding: 16px; text-align: center; }
+
+.hint { background: #fdeccc; border-radius: 12px; padding: 12px 14px; font-weight: 700; }
+
+label { font-weight: 800; font-size: 1rem; }
+.answer-row { display: flex; gap: 10px; }
+input[type="text"] {
+  flex: 1; min-width: 0;
+  font: 800 1.6rem var(--display);
+  text-align: center; text-transform: uppercase;
+  padding: 10px 12px; border-radius: 12px;
+  border: 3px solid #d9c194; background: #fff; color: var(--ink);
+}
+input[type="text"]:focus { outline: none; border-color: var(--red); }
+
+button.big, a.big {
+  font: 800 1.15rem var(--display);
+  border: 0; border-radius: 14px; padding: 14px 18px; cursor: pointer;
+  background: var(--red); color: #fff;
+  box-shadow: 0 4px 0 #8f2226;
+}
+button.big:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f2226; }
+button.ghost {
+  font: 700 1rem var(--body); background: transparent; color: var(--red);
+  border: 2px solid #e8b9a0; border-radius: 12px; padding: 10px 14px; cursor: pointer;
+}
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.feedback { min-height: 1.5em; font-weight: 800; }
+.feedback.bad { color: var(--red); }
+
+.sentence {
+  margin-top: auto;
+  background: #0f1736cc; border-top: 2px solid #f4c24f55;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sentence .lbl { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.words { display: flex; flex-wrap: wrap; gap: 6px; }
+.word { font: 800 1.05rem var(--display); padding: 4px 10px; border-radius: 8px; background: #ffffff14; color: #ffffff55; min-width: 2.5em; text-align: center; }
+.word.got { background: var(--gold); color: var(--ink); }
+.word.new { animation: pop .6s ease-out; }
+@keyframes pop { 0% { transform: scale(.4); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+.success { text-align: center; align-items: center; }
+.success .badge { font: 800 2.4rem var(--display); color: var(--red); line-height: 1; }
+.success .earned { font: 800 1.9rem var(--display); background: var(--gold); color: var(--ink); padding: 6px 18px; border-radius: 12px; }
+.final-sentence { font: 800 1.7rem var(--display); line-height: 1.2; color: var(--red); text-align: center; text-wrap: balance; }
+.safety { background: #fde3df; border-radius: 12px; padding: 12px 14px; font-weight: 800; color: #8f2226; }
+
+.roofs { display: block; width: 100%; height: 60px; margin-top: -6px; }
+
+/* Ouderpaneel */
+.parents { background: #0f1736; border: 2px solid var(--gold); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; color: #fff; }
+.parents h2 { font-family: var(--display); margin: 0; font-size: 1.3rem; color: var(--gold); }
+.parents p { margin: 0; font-size: .95rem; color: var(--muted); }
+.ptable { overflow-x: auto; }
+.ptable table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.ptable th, .ptable td { text-align: left; padding: 6px 6px; border-bottom: 1px solid #ffffff22; vertical-align: top; }
+.ptable th { color: var(--gold); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.ptable td.ans { font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+.pbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pbtns button { font: 700 .95rem var(--body); background: var(--night-2); color: #fff; border: 1px solid #ffffff33; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+
+/* Pepernoten-regen */
+.nut { position: fixed; top: -30px; width: 16px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c98a4b, #7a4a22); pointer-events: none; animation: fall linear forwards; z-index: 20; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .nut { display: none; }
+  .word.new { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <button class="moon" id="moon" aria-label="Maan"></button>
+    <div>
+      <div class="step" id="stepLabel">Geheime missie</div>
+      <h1>Wegwijspiet zoekt de pakjes</h1>
+    </div>
+  </header>
+
+  <main id="screen"></main>
+
+  <section class="sentence" aria-live="polite">
+    <div class="lbl">De geheime zin</div>
+    <div class="words" id="words"></div>
+  </section>
+</div>
+
+<script>
+/* ============================================================
+   AANPASSEN: plekken, briefjes en antwoorden staan hieronder.
+   ============================================================ */
+const STATIONS = [
+  {
+    plek: "Openhaard",
+    story: "Hier komt het eerste raadsel, Beau. Kijk goed naar de plaatjes. Waar ligt het briefje?",
+    audio: "audio/1.mp3",
+    rebus: [["pic","🔓"],["pic","🐴"],["mod","P → H"]],
+    hint: "Het slotje is open: open. Paard wordt haard. Waar brandt in de winter het vuur?",
+    briefje: "De Sint heeft 6 zakken. In elke zak zitten 8 pepernoten. Piet snoept er 5 op. Hoeveel pepernoten zijn er nog over?",
+    tip: "Reken eerst 6 × 8. Haal daarna de 5 pepernoten van Piet eraf.",
+    vraag: "Typ het antwoord",
+    answers: ["43"], numeric: true,
+    word: "DE",
+    praise: "Goed zo! Ik zag in mijn grote boek al dat jij je tafels zo goed oefent."
+  },
+  {
+    plek: "Koelkast",
+    story: "Goed gedaan! Hier is raadsel twee. Waar ligt het volgende briefje?",
+    audio: "audio/2.mp3",
+    rebus: [["pic","🐄"],["txt","L"],["pic","🐈"],["mod","T → ST"]],
+    hint: "Koe + l + kat. Maak van kat: kast. Daar staan de melk en de kaas!",
+    briefje: "Ik denk aan een getal. Ik doe het keer 6 en tel er 3 bij op. Dan krijg ik 45. Welk getal ben ik?",
+    tip: "Haal eerst de 3 eraf. Welk getal keer 6 is dan het antwoord?",
+    vraag: "Typ het getal",
+    answers: ["7"], numeric: true,
+    word: "PAKJES",
+    praise: "IJskoud en toch goed! Op naar het volgende raadsel."
+  },
+  {
+    plek: "Voetbaltas",
+    story: "Raadsel drie is een lastige. Wegwijspiet snapte hem zelf niet eens. Waar ligt briefje drie?",
+    audio: "audio/3.mp3",
+    rebus: [["pic","🦶"],["pic","⚽"],["txt","SAT"],["mod","⬅"]],
+    hint: "Voet + bal + SAT achterstevoren. Wat neem je mee naar de training?",
+    briefje: "Geheime Pietencode: A=1, B=2, C=3, en zo verder. Wat staat hier? 7 · 15 · 1 · 12",
+    tip: "Zeg het alfabet op en tel mee. De 7e letter is een G.",
+    vraag: "Typ het geheime woord",
+    answers: ["GOAL"], numeric: false,
+    word: "LIGGEN",
+    praise: "GOAAAL! Die code kraakte je als een echte Piet."
+  },
+  {
+    plek: "Broodtrommel",
+    story: "Je bent al op de helft, Beau. Waar zou briefje vier liggen?",
+    audio: "audio/4.mp3",
+    rebus: [["txt","B"],["pic","🟥"],["pic","🥁"]],
+    hint: "B + rood = brood. En dat ding om op te slaan is een trommel. Waar zit je lunch in?",
+    briefje: "Welk getal komt hierna? 3, 6, 12, 24, ...",
+    tip: "Kijk hoe het getal elke keer groter wordt. Wat doe je met 3 om 6 te krijgen?",
+    vraag: "Typ het getal",
+    answers: ["48"], numeric: true,
+    word: "IN",
+    praise: "Slim! Elke keer het dubbele. Nog twee raadsels."
+  },
+  {
+    plek: "Kussen op de bank",
+    story: "Nog twee raadsels te gaan. Waar ligt briefje vijf?",
+    audio: "audio/5.mp3",
+    rebus: [["pic","💋"],["txt","ZEN"],["mod","Z → S"]],
+    hint: "Kus + sen. Het ligt op de bank.",
+    briefje: "Mats is 14 jaar en Beau is 8 jaar. Hoe oud zijn ze samen over 5 jaar?",
+    tip: "Pas op: over 5 jaar zijn ze allebei 5 jaar ouder!",
+    vraag: "Typ het antwoord",
+    answers: ["32"], numeric: true,
+    word: "DE",
+    praise: "Super! Daar trappen veel grote mensen in. Nog maar één raadsel."
+  },
+  {
+    plek: "Schoen",
+    story: "En nu het laatste raadsel, een echt Sinterklaasraadsel. Luister goed.",
+    audio: "audio/6.mp3",
+    riddle: "Ik heb een tong, maar praten kan ik niet. Ik heb een hak, maar ik ben geen bijl. Ik loop overal heen, maar nooit alleen. Op pakjesavond zet jij mij neer met een wortel erin. Wat ben ik?",
+    hint: "Je hebt er twee van, aan je voeten. Kijk bij de schoenen of bij de schoorsteen.",
+    briefje: "De Sint heeft 100 pakjes. Hij geeft 7 kinderen elk 9 pakjes. Hoeveel pakjes heeft hij nog over?",
+    tip: "Reken eerst 7 × 9. Haal dat daarna van 100 af.",
+    vraag: "Typ het antwoord",
+    answers: ["37"], numeric: true,
+    word: "SCHUUR",
+    praise: "Je hebt de hele geheime zin!"
+  }
+];
+
+const INTRO = "Hoi Beau, met Sinterklaas! Heb jij het niet koud, nu nog steeds in een korte broek? Stoer hoor! Onze pieten gaan met dit weer warm gekleed. Wegwijspiet heeft vannacht al jullie pakjes verstopt, en nu weet hij niet meer waar. Gelukkig heeft hij overal in huis briefjes neergelegd. Ik geef jou zes raadsels. Los het raadsel op, zoek het briefje en typ in wat erop staat. Bij elk goed antwoord krijg je een woord van de geheime zin. Die zin vertelt waar de pakjes zijn. Help je ons? Kom je er niet uit, je broer Mats kan vast af en toe helpen.";
+const AUDIO = { intro: "audio/intro.mp3", finale: "audio/finale.mp3", hoera: "audio/hoera.mp3" };
+const sintAudio = new Audio();
+sintAudio.preload = "auto";
+const VIDEO = { intro: "video/intro.mp4" };
+function stopSint() { try { sintAudio.pause(); } catch (e) {} document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch (e) {} }); }
+function sintHTML(video) {
+  const vid = video ? `<div class="sint-video"><video id="sintVid" src="${video}" poster="${video.replace(/\.mp4$/, ".jpg")}" playsinline webkit-playsinline preload="auto"></video><div class="sint-play" id="sintPlay" aria-hidden="true">▶</div></div>` : "";
+  return vid + `<button class="sint" id="sintBtn" type="button"><span class="sint-ico" aria-hidden="true">${video ? "🎬" : "🔊"}</span> <span id="sintLbl">${video ? "Kijk naar de Sint" : "Luister naar de Sint"}</span></button>`;
+}
+function wireSint(src) {
+  const b = document.getElementById("sintBtn"); if (!b) return;
+  const lbl = document.getElementById("sintLbl");
+  const vid = document.getElementById("sintVid");
+  const playIcon = document.getElementById("sintPlay");
+  const p = vid || sintAudio;
+  const idle = vid ? "Kijk naar de Sint" : "Luister naar de Sint";
+  const setLbl = () => {
+    lbl.textContent = p.paused ? (p.ended || p.currentTime === 0 ? idle : "Verder kijken") : "De Sint praat... (tik om te stoppen)";
+    b.classList.toggle("playing", !p.paused);
+    if (playIcon) playIcon.hidden = !p.paused;
+  };
+  p.onplay = setLbl; p.onpause = setLbl; p.onended = setLbl;
+  const play = () => { if (!vid) sintAudio.src = src; if (p.ended || !vid) p.currentTime = 0; return p.play().catch(() => {}); };
+  const toggle = () => { if (!p.paused) { p.pause(); } else { play(); } };
+  b.onclick = toggle;
+  if (vid) vid.parentElement.onclick = toggle;
+  play();
+  setLbl();
+}
+const OOPS = ["Bijna! Kijk nog eens goed op het briefje.", "Hmm, dat klopt niet. Lees het briefje nog een keer rustig.", "Nog niet goed. Probeer het nog eens!"];
+
+/* ============================================================ */
+const KEY = "wegwijspiet-voortgang-v1";
+let state = { step: 0, showSuccess: false }; // step 0 = intro, 1..6 = raadsels, 7 = finale, 8 = gevonden
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.step === "number") state = s; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const screen = document.getElementById("screen");
+const stepLabel = document.getElementById("stepLabel");
+const wordsEl = document.getElementById("words");
+let lastWordCount = null;
+let parentsOpen = false;
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+function collected() {
+  if (state.step >= 7) return STATIONS.length;
+  return Math.max(0, state.step - 1) + (state.showSuccess ? 1 : 0);
+}
+
+function renderWords() {
+  const n = collected();
+  wordsEl.innerHTML = STATIONS.map((s, i) => {
+    const got = i < n;
+    const isNew = got && lastWordCount !== null && i >= lastWordCount;
+    return `<span class="word${got ? " got" : ""}${isNew ? " new" : ""}">${got ? esc(s.word) : "?"}</span>`;
+  }).join("");
+  lastWordCount = n;
+}
+
+function rebusHTML(s) {
+  if (s.riddle) return `<div class="riddle">${esc(s.riddle)}</div>`;
+  const parts = [];
+  s.rebus.forEach((r, i) => {
+    if (r[0] === "mod") { parts.push(`<span class="mod">${esc(r[1])}</span>`); return; }
+    if (i) parts.push(`<span class="plus" aria-hidden="true">+</span>`);
+    parts.push(r[0] === "pic" ? `<span class="pic">${r[1]}</span>` : `<span class="txt">${esc(r[1])}</span>`);
+  });
+  return `<div class="rebus" role="img" aria-label="Rebus">${parts.join("")}</div>`;
+}
+
+function render() {
+  if (parentsOpen) return renderParents();
+  renderWords();
+  const st = state.step;
+  if (st === 0) {
+    stepLabel.textContent = "Geheime missie";
+    screen.innerHTML = `
+      <div class="card">
+        <div class="from">Bericht van Sinterklaas</div>
+        ${sintHTML(VIDEO.intro)}
+        <p class="story">${esc(INTRO)}</p>
+        <button class="big" id="go">Start de missie</button>
+      </div>`;
+    wireSint(AUDIO.intro);
+    document.getElementById("go").onclick = () => { stopSint(); state.step = 1; state.showSuccess = false; save(); render(); };
+    return;
+  }
+  if (st >= 1 && st <= STATIONS.length) {
+    const s = STATIONS[st - 1];
+    stepLabel.textContent = `Raadsel ${st} van ${STATIONS.length}`;
+    if (state.showSuccess) {
+      const last = st === STATIONS.length;
+      screen.innerHTML = `
+        <div class="card success">
+          <div class="badge">Goed!</div>
+          <p class="story">${esc(s.praise)}</p>
+          <p>Je nieuwe woord is:</p>
+          <div class="earned">${esc(s.word)}</div>
+          <button class="big" id="next">${last ? "Lees de geheime zin" : "Volgende raadsel"}</button>
+        </div>`;
+      document.getElementById("next").onclick = () => { stopSint(); state.step += 1; state.showSuccess = false; save(); render(); window.scrollTo(0, 0); };
+      return;
+    }
+    screen.innerHTML = `
+      <div class="card">
+        <div class="from">Sinterklaas vraagt</div>
+        ${s.audio || s.video ? sintHTML(s.video) : ""}
+        <p class="story">${esc(s.story)}</p>
+        ${rebusHTML(s)}
+        <form id="f" novalidate>
+          <label for="ans">Gevonden? ${esc(s.vraag)}:</label>
+          <div class="answer-row" style="margin-top:8px">
+            <input type="text" id="ans" autocomplete="off" autocapitalize="characters" ${s.numeric ? 'inputmode="numeric" pattern="[0-9]*"' : ""}>
+            <button class="big" type="submit">Check</button>
+          </div>
+          <div class="feedback" id="fb" role="status"></div>
+        </form>
+      </div>`;
+    if (s.audio) wireSint(s.audio);
+    let tries = 0;
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = document.getElementById("ans").value.toUpperCase().replace(/\s+/g, "");
+      const fb = document.getElementById("fb");
+      if (!v) { fb.className = "feedback bad"; fb.textContent = "Typ eerst iets in."; return; }
+      if (s.answers.includes(v)) {
+        stopSint(); state.showSuccess = true; save(); nuts(); render();
+      } else {
+        fb.className = "feedback bad"; fb.textContent = OOPS[tries % OOPS.length]; tries++;
+      }
+    });
+    return;
+  }
+  if (st === STATIONS.length + 1) {
+    stepLabel.textContent = "De oplossing";
+    screen.innerHTML = `
+      <div class="card success">
+        <div class="from">Sinterklaas</div>
+        <p class="story">Wat knap, Beau! Je hebt de hele geheime zin. Lees hem maar hardop:</p>
+        <div class="final-sentence">${esc(STATIONS.map(s => s.word).join(" "))}!</div>
+        <p class="story">Pak de zaklamp en ga samen met Mats naar de schuur. Zie jij daar iets liggen?</p>
+        <div class="safety">Ga niet alleen naar buiten! Neem Mats of papa mee.</div>
+        <button class="big" id="found">Ik zie de pakjes!</button>
+      </div>`;
+    document.getElementById("found").onclick = () => { stopSint(); state.step += 1; save(); nuts(true); render(); };
+    return;
+  }
+  stepLabel.textContent = "Missie geslaagd";
+  screen.innerHTML = `
+    <div class="card success">
+      <div class="badge">Hoera!</div>
+      ${sintHTML()}
+      <p class="story">Hoera, je hebt de pakjes gevonden! Zonder jou hadden Wegwijspiet en ik het nooit gered. Ik ben heel trots op je, Beau. Veel plezier met je cadeautjes, en tot volgend jaar!</p>
+      <p><strong>Groetjes van Sinterklaas en Wegwijspiet</strong></p>
+    </div>`;
+  wireSint(AUDIO.hoera);
+}
+
+function nuts(lots) {
+  const n = lots ? 60 : 28;
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement("span");
+    d.className = "nut";
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.animationDuration = (1.6 + Math.random() * 1.8) + "s";
+    d.style.animationDelay = (Math.random() * .6) + "s";
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 4500);
+  }
+}
+
+/* Ouderpaneel: tik 5 keer snel op de maan */
+let taps = 0, tapTimer = null;
+document.getElementById("moon").addEventListener("click", () => {
+  taps++; clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => taps = 0, 1500);
+  if (taps >= 5) { taps = 0; stopSint(); parentsOpen = !parentsOpen; render(); }
+});
+
+function renderParents() {
+  stepLabel.textContent = "Alleen voor papa en mama";
+  screen.innerHTML = `
+    <div class="parents">
+      <h2>Draaiboek</h2>
+      <p>Schrijf elk briefje met de hand (als Piet) en leg het op de plek. Beau ziet in de app alleen het raadsel; het antwoord staat op het briefje.</p>
+      <div class="ptable"><table>
+        <thead><tr><th>#</th><th>Plek</th><th>Op het briefje</th><th>Antwoord</th></tr></thead>
+        <tbody>${STATIONS.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.plek)}</td><td>${esc(s.briefje)}</td><td class="ans">${esc(s.answers[0])}</td></tr>`).join("")}
+        <tr><td>Finale</td><td>Schuur</td><td colspan="2">Pakjes in de jute zak, lichtstaafjes erbij</td></tr></tbody>
+      </table></div>
+      <h2>Hints voor de Hoofdpiet</h2>
+      <p>Beau ziet geen hints in de app. Loopt hij vast, dan geeft Mats er een, eerst voor de plek en pas daarna voor de som.</p>
+      <div class="ptable"><table>
+        <thead><tr><th>#</th><th>Hint voor de plek</th><th>Tip bij de som of code</th></tr></thead>
+        <tbody>${STATIONS.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.hint)}</td><td>${esc(s.tip)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p>Spring naar een stap (als er iets misgaat):</p>
+      <div class="pbtns">
+        <button data-go="0">Start</button>
+        ${STATIONS.map((s, i) => `<button data-go="${i + 1}">${i + 1}</button>`).join("")}
+        <button data-go="${STATIONS.length + 1}">Finale</button>
+      </div>
+      <div class="pbtns"><button id="close">Sluiten</button></div>
+    </div>`;
+  screen.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+    state.step = +b.dataset.go; state.showSuccess = false; save(); lastWordCount = null; parentsOpen = false; render();
+  });
+  document.getElementById("close").onclick = () => { parentsOpen = false; render(); };
+  renderWords();
+}
+
+render();
+</script>
+
+</body>
+</html>
