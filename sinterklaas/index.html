@@ -189,6 +189,7 @@ const STATIONS = [
     plek: "Openhaard",
     story: "Hier komt het eerste raadsel, Beau. Kijk goed naar de plaatjes. Waar ligt het briefje?",
     audio: "audio/1.mp3",
+    video: "video/1.mp4",
     rebus: [["pic","🔓"],["pic","🐴"],["mod","P → H"]],
     hint: "Het slotje is open: open. Paard wordt haard. Waar brandt in de winter het vuur?",
     briefje: "De Sint heeft 6 zakken. In elke zak zitten 8 pepernoten. Piet snoept er 5 op. Hoeveel pepernoten zijn er nog over?",
@@ -202,6 +203,7 @@ const STATIONS = [
     plek: "Koelkast",
     story: "Goed gedaan! Hier is raadsel twee. Waar ligt het volgende briefje?",
     audio: "audio/2.mp3",
+    video: "video/2.mp4",
     rebus: [["pic","🐄"],["txt","L"],["pic","🐈"],["mod","T → ST"]],
     hint: "Koe + l + kat. Maak van kat: kast. Daar staan de melk en de kaas!",
     briefje: "Ik denk aan een getal. Ik doe het keer 6 en tel er 3 bij op. Dan krijg ik 45. Welk getal ben ik?",
@@ -215,6 +217,7 @@ const STATIONS = [
     plek: "Voetbaltas",
     story: "Raadsel drie is een lastige. Wegwijspiet snapte hem zelf niet eens. Waar ligt briefje drie?",
     audio: "audio/3.mp3",
+    video: "video/3.mp4",
     rebus: [["pic","🦶"],["pic","⚽"],["txt","SAT"],["mod","⬅"]],
     hint: "Voet + bal + SAT achterstevoren. Wat neem je mee naar de training?",
     briefje: "Geheime Pietencode: A=1, B=2, C=3, en zo verder. Wat staat hier? 7 · 15 · 1 · 12",
@@ -228,6 +231,7 @@ const STATIONS = [
     plek: "Broodtrommel",
     story: "Je bent al op de helft, Beau. Waar zou briefje vier liggen?",
     audio: "audio/4.mp3",
+    video: "video/4.mp4",
     rebus: [["txt","B"],["pic","🟥"],["pic","🥁"]],
     hint: "B + rood = brood. En dat ding om op te slaan is een trommel. Waar zit je lunch in?",
     briefje: "Welk getal komt hierna? 3, 6, 12, 24, ...",
@@ -241,6 +245,7 @@ const STATIONS = [
     plek: "Kussen op de bank",
     story: "Nog twee raadsels te gaan. Waar ligt briefje vijf?",
     audio: "audio/5.mp3",
+    video: "video/5.mp4",
     rebus: [["pic","💋"],["txt","ZEN"],["mod","Z → S"]],
     hint: "Kus + sen. Het ligt op de bank.",
     briefje: "Mats is 14 jaar en Beau is 8 jaar. Hoe oud zijn ze samen over 5 jaar?",
@@ -254,6 +259,7 @@ const STATIONS = [
     plek: "Schoen",
     story: "En nu het laatste raadsel, een echt Sinterklaasraadsel. Luister goed.",
     audio: "audio/6.mp3",
+    video: "video/6.mp4",
     riddle: "Ik heb een tong, maar praten kan ik niet. Ik heb een hak, maar ik ben geen bijl. Ik loop overal heen, maar nooit alleen. Op pakjesavond zet jij mij neer met een wortel erin. Wat ben ik?",
     hint: "Je hebt er twee van, aan je voeten. Kijk bij de schoenen of bij de schoorsteen.",
     briefje: "De Sint heeft 100 pakjes. Hij geeft 7 kinderen elk 9 pakjes. Hoeveel pakjes heeft hij nog over?",
@@ -269,7 +275,7 @@ const INTRO = "Hoi Beau, met Sinterklaas! Heb jij het niet koud, nu nog steeds i
 const AUDIO = { intro: "audio/intro.mp3", finale: "audio/finale.mp3", hoera: "audio/hoera.mp3" };
 const sintAudio = new Audio();
 sintAudio.preload = "auto";
-const VIDEO = { intro: "video/intro.mp4" };
+const VIDEO = { intro: "video/intro.mp4", finale: "video/finale.mp4", hoera: "video/hoera.mp4" };
 function stopSint() { try { sintAudio.pause(); } catch (e) {} document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch (e) {} }); }
 function sintHTML(video) {
   const vid = video ? `<div class="sint-video"><video id="sintVid" src="${video}" poster="${video.replace(/\.mp4$/, ".jpg")}" playsinline webkit-playsinline preload="auto"></video><div class="sint-play" id="sintPlay" aria-hidden="true">▶</div></div>` : "";
@@ -403,12 +409,12 @@ function render() {
     screen.innerHTML = `
       <div class="card success">
         <div class="from">Sinterklaas</div>
-        <p class="story">Wat knap, Beau! Je hebt de hele geheime zin. Lees hem maar hardop:</p>
+        ${sintHTML(VIDEO.finale)}
         <div class="final-sentence">${esc(STATIONS.map(s => s.word).join(" "))}!</div>
-        <p class="story">Pak de zaklamp en ga samen met Mats naar de schuur. Zie jij daar iets liggen?</p>
         <div class="safety">Ga niet alleen naar buiten! Neem Mats of papa mee.</div>
         <button class="big" id="found">Ik zie de pakjes!</button>
       </div>`;
+    wireSint(AUDIO.finale);
     document.getElementById("found").onclick = () => { stopSint(); state.step += 1; save(); nuts(true); render(); };
     return;
   }
@@ -416,7 +422,7 @@ function render() {
   screen.innerHTML = `
     <div class="card success">
       <div class="badge">Hoera!</div>
-      ${sintHTML()}
+      ${sintHTML(VIDEO.hoera)}
       <p><strong>Groetjes van Sinterklaas en Wegwijspiet</strong></p>
     </div>`;
   wireSint(AUDIO.hoera);
