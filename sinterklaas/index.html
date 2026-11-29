@@ -347,7 +347,6 @@ function render() {
       <div class="card">
         <div class="from">Bericht van Sinterklaas</div>
         ${sintHTML(VIDEO.intro)}
-        <p class="story">${esc(INTRO)}</p>
         <button class="big" id="go">Start de missie</button>
       </div>`;
     wireSint(AUDIO.intro);
@@ -373,8 +372,7 @@ function render() {
     screen.innerHTML = `
       <div class="card">
         <div class="from">Sinterklaas vraagt</div>
-        ${s.audio || s.video ? sintHTML(s.video) : ""}
-        <p class="story">${esc(s.story)}</p>
+        ${s.audio || s.video ? sintHTML(s.video) : `<p class="story">${esc(s.story)}</p>`}
         ${rebusHTML(s)}
         <form id="f" novalidate>
           <label for="ans">Gevonden? ${esc(s.vraag)}:</label>
@@ -419,7 +417,6 @@ function render() {
     <div class="card success">
       <div class="badge">Hoera!</div>
       ${sintHTML()}
-      <p class="story">Hoera, je hebt de pakjes gevonden! Zonder jou hadden Wegwijspiet en ik het nooit gered. Ik ben heel trots op je, Beau. Veel plezier met je cadeautjes, en tot volgend jaar!</p>
       <p><strong>Groetjes van Sinterklaas en Wegwijspiet</strong></p>
     </div>`;
   wireSint(AUDIO.hoera);
